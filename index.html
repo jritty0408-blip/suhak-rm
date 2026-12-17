@@ -1,5 +1,12 @@
 <!doctype html><html><head>
-<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.wk{display:flex;flex-direction:column;gap:6px;margin:4px 0}.wkrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.wkrow.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.wkrow.past{opacity:.55}.wkrow.off .t{color:var(--mute)}
+.wkd{display:flex;flex-direction:column;align-items:center;min-width:44px}.wkd b{font-family:var(--num);font-size:16px}.wkd span{font-size:12px;color:var(--mute)}
+.wbars{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 4px;scroll-snap-type:x proximity}.wb{flex:0 0 40px;display:flex;flex-direction:column;align-items:center;gap:3px;scroll-snap-align:end}
+.wbt{position:relative;width:26px;height:120px;background:var(--sunk);border-radius:6px;overflow:hidden}.wbt i{position:absolute;left:0;right:0;bottom:0;background:var(--accent);border-radius:6px 6px 0 0}
+.wbt u{position:absolute;left:-2px;right:-2px;height:0;border-top:2px dashed var(--ink);opacity:.6}.wb b{font-size:13px}.wb span{font-size:11px;color:var(--mute)}
+details.old>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:800}details.old>summary::-webkit-details-marker{display:none}details.old[open] .fold{font-size:0}details.old[open] .fold::after{content:"접기 ▴";font-size:13px}
+</style></head><body>
 <title>수학RM</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -350,8 +357,23 @@ const LOGIN={"a449320606aadff2":"김철영","3ed165bc352c13ca":"신O우","090122
 const phash=async t=>{const e=new TextEncoder(),k=await crypto.subtle.importKey('raw',e.encode(t),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('suhakRM-2027-winter'),iterations:600000},k,64);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 async function signIn(phone){ let h=""; try{h=await phash(phone)}catch(_){} const nm=LOGIN[h]; if(!nm){ S.me=DEMO_ME; S.wrong=WRONG; return; }
   const r=ROSTER.find(r=>r[1]===nm)||[], d=DATA_OF[nm]||nm;
-  S.me={name:nm, data:d, school:r[2], cls:[r[3]&&r[3]+' 정규반', r[5]&&'내신실전 '+r[5]].filter(Boolean).join(' · ')};
+  const wc=WIN.who[nm]; S.me={name:nm, data:d, wkey:d, wcls:wc, school:r[2], cls:wc?wc+' 정규반 · 겨울방학':[r[3]&&r[3]+' 정규반', r[5]&&'내신실전 '+r[5]].filter(Boolean).join(' · ')};
   S.wrong=WRONG.filter(w=>w.who.includes(d)); S.wsrc='두런두런'; S.wfilter='전체'; }
+/*WIN*/const WIN={"sch":{"Z":[{"d":"2026-12-21","w":"월","n":1,"t":"지수와 로그","tm":"18:00~22:00"},{"d":"2026-12-25","w":"금","n":2,"t":"지수함수와 로그함수","tm":"18:00~22:00"},{"d":"2026-12-28","w":"월","n":3,"t":"지수, 로그 (전국연합)","tm":"18:00~22:00"},{"d":"2027-01-01","w":"금","off":"신정"},{"d":"2027-01-04","w":"월","n":4,"t":"지수함수와 로그함수, 활용","tm":"18:00~22:00"},{"d":"2027-01-08","w":"금","n":5,"t":"지수함수와 로그함수(1) 기출","tm":"18:00~22:00"},{"d":"2027-01-11","w":"월","n":6,"t":"지수함수와 로그함수(2) 기출","tm":"18:00~22:00"},{"d":"2027-01-15","w":"금","n":7,"t":"삼각함수(1)","tm":"18:00~22:00"},{"d":"2027-01-18","w":"월","n":8,"t":"삼각함수(2)","tm":"18:00~22:00"},{"d":"2027-01-22","w":"금","n":9,"t":"사인법칙과 코사인법칙, 삼각함수","tm":"18:00~22:00"},{"d":"2027-01-25","w":"월","n":10,"t":"삼각함수 (기출)","tm":"18:00~22:00"},{"d":"2027-01-29","w":"금","n":11,"t":"등차수열과 등비수열","tm":"18:00~22:00"},{"d":"2027-02-01","w":"월","n":12,"t":"수열의 합, 수학적 귀납법","tm":"18:00~22:00"},{"d":"2027-02-05","w":"금","n":13,"t":"등차수열과 등비수열 (전국연합)","tm":"18:00~22:00"},{"d":"2027-02-08","w":"월","off":"설 연휴"},{"d":"2027-02-12","w":"금","n":14,"t":"수열의 합, 수학적 귀납법 (전국연합)","tm":"18:00~22:00"},{"d":"2027-02-15","w":"월","n":15,"t":"수열(1) 기출","tm":"18:00~22:00"},{"d":"2027-02-19","w":"금","n":16,"t":"수열(2) 기출","tm":"18:00~22:00"},{"d":"2027-02-22","w":"월","n":17,"t":"대수 총정리(1)","tm":"18:00~22:00"},{"d":"2027-02-26","w":"금","n":18,"t":"대수 총정리(2)","tm":"18:00~22:00"}],"GA2":[{"d":"2026-12-22","w":"화","n":1,"t":"지수와 로그","tm":"18:00~22:00"},{"d":"2026-12-24","w":"목","n":2,"t":"지수함수와 로그함수(1)","tm":"18:00~22:00"},{"d":"2026-12-29","w":"화","n":3,"t":"지수함수와 로그함수(2)","tm":"18:00~22:00"},{"d":"2026-12-31","w":"목","n":4,"t":"지수, 로그","tm":"18:00~22:00"},{"d":"2027-01-05","w":"화","n":5,"t":"지수함수와 로그함수","tm":"18:00~22:00"},{"d":"2027-01-07","w":"목","n":6,"t":"지수·로그함수의 활용","tm":"18:00~22:00"},{"d":"2027-01-12","w":"화","n":7,"t":"삼각함수(1)","tm":"18:00~22:00"},{"d":"2027-01-14","w":"목","n":8,"t":"삼각함수(2)","tm":"18:00~22:00"},{"d":"2027-01-19","w":"화","n":9,"t":"사인법칙과 코사인법칙","tm":"18:00~22:00"},{"d":"2027-01-21","w":"목","n":10,"t":"삼각함수","tm":"18:00~22:00"},{"d":"2027-01-26","w":"화","n":11,"t":"삼각함수의 그래프","tm":"18:00~22:00"},{"d":"2027-01-28","w":"목","n":12,"t":"삼각함수의 활용","tm":"18:00~22:00"},{"d":"2027-02-02","w":"화","n":13,"t":"등차·등비수열","tm":"18:00~22:00"},{"d":"2027-02-04","w":"목","n":14,"t":"수열의 합","tm":"18:00~22:00"},{"d":"2027-02-09","w":"화","n":15,"t":"수학적 귀납법","tm":"18:00~22:00"},{"d":"2027-02-11","w":"목","n":16,"t":"등차·등비수열","tm":"18:00~22:00"},{"d":"2027-02-16","w":"화","n":17,"t":"수열의 합","tm":"18:00~22:00"},{"d":"2027-02-18","w":"목","n":18,"t":"수학적 귀납법","tm":"18:00~22:00"},{"d":"2027-02-23","w":"화","n":19,"t":"대수 총정리(1)","tm":"18:00~22:00"},{"d":"2027-02-25","w":"목","n":20,"t":"대수 총정리(2)","tm":"18:00~22:00"}],"GC3":[{"d":"2026-12-23","w":"수","n":1,"t":"지수","tm":"18:00~22:00"},{"d":"2026-12-26","w":"토","n":2,"t":"로그, 상용로그","tm":"09:50~13:50"},{"d":"2026-12-30","w":"수","n":3,"t":"지수와 로그 유형편","tm":"18:00~22:00"},{"d":"2027-01-02","w":"토","n":4,"t":"지수함수","tm":"09:50~13:50"},{"d":"2027-01-06","w":"수","n":5,"t":"로그함수","tm":"18:00~22:00"},{"d":"2027-01-09","w":"토","n":6,"t":"지수함수와 로그함수의 활용","tm":"09:50~13:50"},{"d":"2027-01-13","w":"수","n":7,"t":"지수함수와 로그함수 유형편","tm":"18:00~22:00"},{"d":"2027-01-16","w":"토","n":8,"t":"지수함수와 로그함수 전국연합","tm":"09:50~13:50"},{"d":"2027-01-20","w":"수","n":9,"t":"삼각함수","tm":"18:00~22:00"},{"d":"2027-01-23","w":"토","n":10,"t":"삼각함수의 그래프","tm":"09:50~13:50"},{"d":"2027-01-27","w":"수","n":11,"t":"삼각함수 유형편","tm":"18:00~22:00"},{"d":"2027-01-30","w":"토","n":12,"t":"삼각함수의 활용","tm":"09:50~13:50"},{"d":"2027-02-03","w":"수","n":13,"t":"삼각함수 전국연합","tm":"18:00~22:00"},{"d":"2027-02-06","w":"토","off":"설 연휴"},{"d":"2027-02-10","w":"수","n":14,"t":"등차수열과 등비수열(1)","tm":"18:00~22:00"},{"d":"2027-02-13","w":"토","n":15,"t":"등차수열과 등비수열(2)","tm":"09:50~13:50"},{"d":"2027-02-17","w":"수","n":16,"t":"수열의 합","tm":"18:00~22:00"},{"d":"2027-02-20","w":"토","n":17,"t":"수학적 귀납법","tm":"09:50~13:50"},{"d":"2027-02-24","w":"수","n":18,"t":"수열의 합과 수학적 귀납법 유형편","tm":"18:00~22:00"},{"d":"2027-02-27","w":"토","n":19,"t":"수열 전국연합","tm":"09:50~13:50"}]},"who":{"신O우":"Z","이O훈":"Z","이채O":"Z","최O진":"Z","김O영":"GA2","노O윤":"GA2","박O준":"GA2","송O원":"GA2","신O범":"GA2","옥O현":"GA2","최O혁":"GA2","권O형":"GC3","권O명":"GC3","김O윤":"GC3","김O":"GC3","김우O":"GC3","김O수":"GC3","김태O":"GC3","맹O우":"GC3","박O후":"GC3","박O우":"GC3","방O진":"GC3","서O진":"GC3","설O윤":"GC3","엄O원":"GC3","이소O":"GC3","최O후":"GC3","김철영":"GC3"},"ex":[],"upd":"12/16"};/*/WIN*/
+
+const WD='일월화수목금토', ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const md=iso=>{const [,m,d]=iso.split('-');return +m+'/'+(+d)};
+function winWeek(c){ const L=WIN.sch[c]||[]; if(!L.length) return {L:[],title:''};
+  const now=new Date(), t=ymd(now), mon=new Date(now); mon.setDate(now.getDate()-((now.getDay()+6)%7)); const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+  let a=ymd(mon), b=ymd(sun), title='이번 주 수업';
+  if(L[0].d>b){ const f=new Date(L[0].d+'T00:00'); const m2=new Date(f); m2.setDate(f.getDate()-((f.getDay()+6)%7)); const s2=new Date(m2); s2.setDate(m2.getDate()+6); a=ymd(m2); b=ymd(s2); title='개강 주 수업'; }
+  else if(L[L.length-1].d<a) return {L:[],title:'겨울방학 수업이 모두 끝났어요',t};
+  return {L:L.filter(x=>x.d>=a&&x.d<=b), title:title+' · '+md(a)+'~'+md(b), t}; }
+function winEx(k){ const mine=WIN.ex.filter(e=>e[3]===k);
+  return mine.map(e=>{ const same=WIN.ex.filter(x=>x[0]===e[0]&&x[1]===e[1]&&x[2]===e[2]); const av=same.reduce((a,x)=>a+x[4]/x[5]*100,0)/same.length;
+    return {d:e[0],nm:e[2],sc:e[4],mx:e[5],p:Math.round(e[4]/e[5]*100),av:Math.round(av),n:same.length,wr:e[6]}; }); }
+const winFirstTest=c=>(WIN.sch[c]||[]).find(x=>x.n===2&&x.d>=ymd(new Date()));
+const OLDNOTE=()=>S.me.wcls?'<p class="note">2학기 기말·내신실전 때 만든 자료예요. 겨울방학 동안은 복습용으로 남겨 두었어요. 겨울방학 수업은 홈·숙제·성적에서 확인하세요.</p>':'';
 /* ===== 학생 화면 ===== */
 const V = {
 login(){
@@ -370,6 +392,7 @@ login(){
   <p class="note">아이디는 학생 휴대폰 번호, 비밀번호는 처음 들어올 때 직접 만든 4자리입니다.</p>`;
 },
 home(){
+  if(S.me.wcls) return V.homeW();
   const h=S.hw[0], s=hwStat(h), left=S.wrong.filter(w=>!w.sol).length+(S.me.data?(FOCUS.stu[S.me.data]||[]).length+(NS.stu[S.me.data]||[]).length:0), v=S.videos[0];
   return `<div><p class="eyebrow">${S.me.cls}${S.me.data?'':' · 예시 데이터'}</p><h1>${S.me.name} 학생, 오늘 할 일은 3가지</h1></div>
   <div class="cols">
@@ -465,7 +488,42 @@ wrongDetail(w,inline){
   </div>
   ${w.sol&&w.mistake?`<div class="card"><h2>자주 하는 실수</h2><p>${esc(w.mistake)}</p></div>`:''}`;
 },
+homeW(){
+  const c=S.me.wcls, wk=winWeek(c), E=winEx(S.me.wkey), last=E[E.length-1], ft=winFirstTest(c), v=S.videos[0];
+  const left=S.wrong.filter(w=>!w.sol).length+(S.me.data?(FOCUS.stu[S.me.data]||[]).length+(NS.stu[S.me.data]||[]).length:0);
+  const row=x=>{ const today=x.d===wk.t, past=x.d<wk.t;
+    return `<div class="wkrow${today?' today':''}${past?' past':''}${x.off?' off':''}"><div class="wkd"><b>${md(x.d)}</b><span>${x.w}</span></div>
+      <div style="flex:1;min-width:0">${x.off?`<p class="t">휴강</p><p class="sub">${esc(x.off)}</p>`:`<p class="t">${x.n}회 · ${esc(x.t)}</p><p class="sub num">${x.tm}</p>`}</div>${today?'<span class="chip b">오늘</span>':''}</div>`; };
+  return `<div><p class="eyebrow">${S.me.cls}</p><h1>${S.me.name} 학생, ${wk.title.startsWith('개강')?'곧 개강이에요':'이번 주도 달려 봐요'}</h1></div>
+  <div class="card"><div class="row"><h2>${wk.title}</h2><span class="chip">${c}</span></div>
+    ${wk.L.length?`<div class="wk">${wk.L.map(row).join('')}</div>`:`<p class="sub">이번 주에는 수업이 없어요.</p>`}
+    <p class="sub">수업 시작 20분은 지난 회차 복습 테스트예요 (2회차부터).</p></div>
+  <button class="card" data-go="grade" style="text-align:left"><div class="row"><h2>내 성적</h2><span class="go">›</span></div>
+    ${last?`<div class="stats"><div><b>${last.sc}<small>/${last.mx}</small></b><span>최근 · ${md(last.d)}</span></div><div><b>${last.av}%</b><span>반 평균</span></div><div><b>${E.length}회</b><span>응시</span></div></div>
+      <p class="sub">${esc(last.nm)} · ${last.p>=last.av?'반 평균보다 '+(last.p-last.av)+'%p 높아요':'반 평균보다 '+(last.av-last.p)+'%p 낮아요'}</p>`
+    :`<p class="t">아직 기록된 시험이 없어요</p><p class="sub">${ft?`첫 복습 테스트는 ${md(ft.d)}(${ft.w}) 2회차 수업 시작 20분이에요.`:''} 시험을 보면 여기에 점수와 반 평균이 나와요.</p>`}</button>
+  <div class="cols">
+    <button class="card" data-go="wrong" style="text-align:left"><div class="row"><span class="chip w">오답</span><span class="sub">다시 볼 문제</span></div>
+      <div class="big">${left}<small> 문제</small></div><p class="sub">지난 학기 내신실전·오답 포함</p></button>
+    <button class="card" data-go="concept" style="text-align:left"><div class="row"><span class="chip b">개념</span><span class="sub">영상 · 요약본</span></div>
+      <div class="big">${CLESSONS.length}<small> 편</small></div><p class="sub">개념 수업 영상과 요약 노트</p></button>
+  </div>
+  <button class="btn ghost" data-logout>로그아웃</button>`;
+},
+gradeW(){
+  const E=winEx(S.me.wkey), avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null, mine=avg(E.map(e=>e.p)), cls=avg(E.map(e=>e.av)), ft=winFirstTest(S.me.wcls);
+  const hasOld=S.me.data&&NS.order.some(e=>(NS.score[S.me.data]||{})[e]!=null);
+  return `<div><p class="eyebrow">${S.me.cls}</p><h1>성적 · 겨울방학</h1></div>
+  <div class="stats"><div><b>${E.length}회</b><span>응시</span></div><div><b>${mine??'—'}${mine!=null?'%':''}</b><span>내 평균</span></div><div><b>${cls??'—'}${cls!=null?'%':''}</b><span>반 평균</span></div></div>
+  ${E.length?`<div class="card"><div class="row"><h2>시험별 점수</h2><div class="legend"><span><i style="border-color:var(--accent);background:var(--accent)"></i>내 점수</span><span><i style="border-color:var(--mute)"></i>반 평균</span></div></div>
+    <div class="wbars">${E.map(e=>`<div class="wb"><div class="wbt"><i style="height:${e.p}%"></i><u style="bottom:${e.av}%"></u></div><b class="num">${e.sc}</b><span>${md(e.d)}</span></div>`).join('')}</div>
+    <p class="sub">막대는 내 점수(백분율), 가로선은 반 평균이에요. 옆으로 밀어 지난 시험도 볼 수 있어요.</p></div>
+  <div class="card"><h2>시험 기록</h2><div class="list">${E.slice().reverse().map(e=>`<div class="item"><div style="flex:1;min-width:0"><p class="t">${esc(e.nm)}</p><p class="sub">${md(e.d)} · 반 평균 ${e.av}%${e.wr?' · 틀린 문항 '+esc(e.wr):''}</p></div><b class="num">${e.sc}<small>/${e.mx}</small></b></div>`).join('')}</div></div>`
+  :`<div class="card"><p class="t">아직 기록된 겨울방학 시험이 없어요</p><p class="sub">${ft?`첫 복습 테스트는 ${md(ft.d)}(${ft.w}) 2회차 수업 시작 20분이에요. `:''}매 수업 테스트 점수와 반 평균이 여기에 쌓여요.</p></div>`}
+  ${hasOld?`<details class="card old"><summary><span>지난 기록 · 2학기 내신실전</span><span class="fold">보기 ▾</span></summary>${V.gradeMe(S.me.data).replace(/<div><p class="eyebrow">[\s\S]*?<\/h1><\/div>/,'')}</details>`:''}`;
+},
 grade(){
+  if(S.me.wcls) return V.gradeW();
   if(S.me.data) return V.gradeMe(S.me.data);
   const T=S.tests, W=340,H=190, x=i=>40+i*(W-70)/(T.length-1), y=v=>20+(100-v)*(H-50)/60;
   const path=k=>T.map((t,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(t[k]).toFixed(1)}`).join(' ');
@@ -533,7 +591,7 @@ school(){
   const s=S.schools[S.school];
   if(s.yd) return V.ydSchool();
   const rows=a=>a.map(([t,d,n])=>`<button class="item" data-msg="${t} 유사유형 ${n}문제 (문제 등록 후 열립니다)"><div style="flex:1"><p class="t">${t}</p><p class="sub">${d}</p></div><span class="chip b">유사유형 ${n}</span><span class="go">›</span></button>`).join('');
-  return `<h1>학교별 내신</h1><div class="chips">${S.schools.map((x,i)=>canSee(x)?`<button class="chip" data-school="${i}" aria-pressed="${S.school===i}">${x.n}</button>`:'').join('')}</div>
+  return `<h1>학교별 내신</h1>${OLDNOTE()}<div class="chips">${S.schools.map((x,i)=>canSee(x)?`<button class="chip" data-school="${i}" aria-pressed="${S.school===i}">${x.n}</button>`:'').join('')}</div>
   <div class="card"><p class="eyebrow">${s.exam} · 예시</p><p class="t">시험 범위: ${s.range}</p></div>
   <div class="card"><h2>기출 분석</h2><p class="sub">최근 3개년 같은 시험의 단원별 출제 비중</p>
     ${s.past.map(([n,v])=>`<div><div class="row"><span>${n}</span><b class="num">${v}%</b></div>${bar(v)}</div>`).join('')}
@@ -542,7 +600,7 @@ school(){
   <div class="card"><h2>부교재 · 학교 프린트 분석 · 유사유형</h2><div class="list">${rows(s.sub)}</div></div>`;
 },
 ydSchool(){
-  const tabs=`<h1>학교별 내신</h1><div class="chips">${S.schools.map((x,i)=>canSee(x)?`<button class="chip" data-school="${i}" aria-pressed="${S.school===i}">${x.n}</button>`:'').join('')}</div>`;
+  const tabs=`<h1>학교별 내신</h1>${OLDNOTE()}<div class="chips">${S.schools.map((x,i)=>canSee(x)?`<button class="chip" data-school="${i}" aria-pressed="${S.school===i}">${x.n}</button>`:'').join('')}</div>`;
   if(S.ydq) return V.ydDetail(YD.find(q=>q.id===S.ydq));
   const sc=S.schools[S.school], u=sc.units.includes(S.ydu)?S.ydu:sc.units[0], list=YD.filter(q=>q.u===u&&(q.sc||'')===(sc.tag||'')), G={};
   list.forEach(q=>(G[q.o]=G[q.o]||[]).push(q));
